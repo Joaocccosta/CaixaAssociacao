@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: cashbox-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cashbox
+      POSTGRES_USER: cashbox
+      POSTGRES_PASSWORD: cashbox
+    ports:
+      - "5432:5432"
+    volumes:
+      - cashbox_data:/var/lib/postgresql/data
+      - ./init/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+volumes:
+  cashbox_data:

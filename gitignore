@@ -1,0 +1,26 @@
+# Backups (contêm dados financeiros reais — nunca fazer commit)
+backups/
+
+# Java / Spring Boot
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node / React
+node_modules/
+dist/
+build/
+
+# Ambiente / segredos
+.env
+application-secrets.yml
+application-local.yml
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
