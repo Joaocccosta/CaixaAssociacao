@@ -14,9 +14,6 @@ public class OrderItemResponse {
     @Schema(description = "ID único do item de venda", example = "1")
     private Integer id;
 
-    @Schema(description = "ID do produto (pode ser nulo se produto foi deletado)", example = "1", nullable = true)
-    private Integer productId;
-
     @Schema(description = "Snapshot do nome do produto no momento da venda", example = "Água 0.5L")
     private String nameSnapshot;
 

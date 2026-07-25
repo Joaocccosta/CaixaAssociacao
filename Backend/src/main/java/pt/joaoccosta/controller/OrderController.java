@@ -6,6 +6,7 @@ import pt.joaoccosta.service.OrderService;
 import jakarta.validation.Valid;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -60,7 +61,7 @@ public class OrderController {
     @Operation(summary = "Listar vendas por intervalo de data", description = "Lista todas as vendas num intervalo de datas. Útil para fecho de caixa")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Lista de vendas recuperada com sucesso",
-                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = OrderResponse.class))),
+                    content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = OrderResponse.class)))),
             @ApiResponse(responseCode = "400", description = "Datas obrigatórias ou formato inválido")
     })
     public ResponseEntity<List<OrderResponse>> list(

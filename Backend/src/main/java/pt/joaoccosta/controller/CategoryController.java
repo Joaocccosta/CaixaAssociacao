@@ -6,6 +6,7 @@ import pt.joaoccosta.service.CategoryService;
 import jakarta.validation.Valid;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -43,7 +44,7 @@ public class CategoryController {
     @GetMapping
     @Operation(summary = "Listar categorias", description = "Lista todas as categorias (ativas ou inativas)")
     @ApiResponse(responseCode = "200", description = "Lista de categorias recuperada com sucesso",
-            content = @Content(mediaType = "application/json", schema = @Schema(implementation = CategoryResponse.class)))
+            content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = CategoryResponse.class))))
     public ResponseEntity<List<CategoryResponse>> list(
             @Parameter(description = "Incluir categorias inativas (default: false)")
             @RequestParam(required = false) Boolean includeInactive) {
@@ -102,5 +103,18 @@ public class CategoryController {
             @Parameter(description = "ID da categoria")
             @PathVariable Integer id) {
         return ResponseEntity.ok(categoryService.activate(id));
+    }
+
+    @DeleteMapping("/{id}")
+    @Operation(summary = "Eliminar uma categoria", description = "Elimina permanentemente uma categoria e todos os seus produtos")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Categoria eliminada com sucesso"),
+            @ApiResponse(responseCode = "404", description = "Categoria não encontrada")
+    })
+    public ResponseEntity<Void> delete(
+            @Parameter(description = "ID da categoria")
+            @PathVariable Integer id) {
+        categoryService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }

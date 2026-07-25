@@ -103,6 +103,13 @@ public class ProductService {
         return mapToResponse(updated);
     }
 
+    public void delete(Integer id) {
+        if (!productRepository.existsById(id)) {
+            throw new EntityNotFoundException("Product not found with id: " + id);
+        }
+        productRepository.deleteById(id);
+    }
+
     public Product getProductOrThrow(Integer productId) {
         return productRepository.findById(productId)
                 .orElseThrow(() -> new EntityNotFoundException("Product not found with id: " + productId));

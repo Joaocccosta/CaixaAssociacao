@@ -50,7 +50,6 @@ public class OrderService {
 
             OrderItem item = OrderItem.builder()
                     .order(order)
-                    .product(product)
                     .nameSnapshot(product.getName())
                     .priceSnapshot(product.getPrice())
                     .quantity(itemRequest.getQuantity())
@@ -87,7 +86,6 @@ public class OrderService {
         List<OrderItemResponse> itemResponses = order.getItems().stream()
                 .map(item -> OrderItemResponse.builder()
                         .id(item.getId())
-                        .productId(item.getProduct() != null ? item.getProduct().getId() : null)
                         .nameSnapshot(item.getNameSnapshot())
                         .priceSnapshot(item.getPriceSnapshot())
                         .quantity(item.getQuantity())

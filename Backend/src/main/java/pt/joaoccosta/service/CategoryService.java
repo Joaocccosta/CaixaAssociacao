@@ -73,6 +73,13 @@ public class CategoryService {
         return mapToResponse(updated);
     }
 
+    public void delete(Integer id) {
+        if (!categoryRepository.existsById(id)) {
+            throw new EntityNotFoundException("Category not found with id: " + id);
+        }
+        categoryRepository.deleteById(id);
+    }
+
     private CategoryResponse mapToResponse(Category category) {
         return CategoryResponse.builder()
                 .id(category.getId())

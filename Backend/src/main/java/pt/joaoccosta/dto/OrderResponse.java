@@ -1,5 +1,6 @@
 package pt.joaoccosta.dto;
 
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 import java.math.BigDecimal;
@@ -22,6 +23,6 @@ public class OrderResponse {
     @Schema(description = "Total da venda (soma dos subtotais)", example = "5.00")
     private BigDecimal total;
 
-    @Schema(description = "Lista de itens vendidos")
+    @ArraySchema(schema = @Schema(description = "Itens vendidos", implementation = OrderItemResponse.class))
     private List<OrderItemResponse> items;
 }

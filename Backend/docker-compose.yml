@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    container_name: caixa_app
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/cashbox
+      SPRING_DATASOURCE_USERNAME: cashbox
+      SPRING_DATASOURCE_PASSWORD: cashbox
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    network_mode: host
+

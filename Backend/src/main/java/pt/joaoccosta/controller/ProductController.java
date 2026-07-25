@@ -6,6 +6,7 @@ import pt.joaoccosta.service.ProductService;
 import jakarta.validation.Valid;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -44,7 +45,7 @@ public class ProductController {
     @GetMapping
     @Operation(summary = "Listar produtos", description = "Lista produtos, opcionalmente filtrados por categoria e status ativo")
     @ApiResponse(responseCode = "200", description = "Lista de produtos recuperada com sucesso",
-            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ProductResponse.class)))
+            content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = ProductResponse.class))))
     public ResponseEntity<List<ProductResponse>> list(
             @Parameter(description = "ID da categoria para filtro (opcional)")
             @RequestParam(required = false) Integer categoryId,
@@ -105,5 +106,18 @@ public class ProductController {
             @Parameter(description = "ID do produto")
             @PathVariable Integer id) {
         return ResponseEntity.ok(productService.activate(id));
+    }
+
+    @DeleteMapping("/{id}")
+    @Operation(summary = "Eliminar um produto", description = "Elimina permanentemente um produto. Os itens de vendas anteriores mantêm os snapshots de nome e preço")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Produto eliminado com sucesso"),
+            @ApiResponse(responseCode = "404", description = "Produto não encontrado")
+    })
+    public ResponseEntity<Void> delete(
+            @Parameter(description = "ID do produto")
+            @PathVariable Integer id) {
+        productService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }
